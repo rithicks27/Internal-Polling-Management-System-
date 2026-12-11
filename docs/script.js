@@ -112,4 +112,59 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         message.textContent = "Unable to connect to server";
         message.style.color = "red";
     }
-});
+}); 
+// 5. GET ALL POLLS
+async function getAllPolls() {
+
+    try {
+        const response = await fetch(POLL_API_URL);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.log("Error:", data.message);
+            return;
+        }
+
+        console.log("All Polls:", data);
+
+    } catch (error) {
+        console.log("Error fetching polls:", error);
+    }
+}
+
+
+// 6. SUBMIT VOTE
+async function submitVote(pollId, optionId) {
+
+    try {
+        const token = localStorage.getItem("token");
+
+        const response = await fetch(VOTE_API_URL, {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+
+            body: JSON.stringify({
+                pollId,
+                optionId
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.log("Vote failed:", data.message);
+            return;
+        }
+
+        console.log("Vote submitted:", data.message);
+
+    } catch (error) {
+        console.log("Error submitting vote:", error);
+    }
+}
+
