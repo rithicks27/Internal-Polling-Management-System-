@@ -16,7 +16,10 @@
     <header>
         <div class="logo">
             <h2>Internal Polling System</h2>
-        </div>
+        </div> 
+        <center>
+
+       
 
         <nav>
             <a href="#home">Home</a>
@@ -59,98 +62,278 @@
 
 
     <!-- Login Section -->
-    <section id="login" class="form-section" style="display:none;">
+    
+<!-- Login Section -->
+<section id="login" class="py-5 bg-light" style="display:none;">
 
-        <div class="form-container">
+    <div class="container">
 
-            <h2>User Login</h2>
+        <div class="row justify-content-center">
 
-            <form id="loginForm">
+            <div class="col-md-7 col-lg-5">
 
-                <input
-                    type="email"
-                    id="loginEmail"
-                    placeholder="Enter Email"
-                    required
-                >
+                <div class="card shadow border-0 rounded-4">
 
-                <input
-                    type="password"
-                    id="loginPassword"
-                    placeholder="Enter Password"
-                    required
-                >
+                    <div class="card-body p-4 p-md-5">
 
-                <button type="submit">Login</button>
+                        <!-- Heading -->
+                        <div class="text-center mb-4">
 
-            </form>
+                            <h2 class="fw-bold text-primary">
+                                Welcome Back!
+                            </h2>
 
-            <p>
-                Don't have an account?
-                <a href="#" onclick="showRegister()">Register</a>
-            </p>
+                            <p class="text-muted">
+                                Login to your Internal Polling Account
+                            </p>
 
-            <p id="loginMessage"></p>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="loginForm">
+
+                            <!-- Email -->
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control form-control-lg"
+                                    id="loginEmail"
+                                    placeholder="Enter your email"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    class="form-control form-control-lg"
+                                    id="loginPassword"
+                                    placeholder="Enter your password"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- Login Button -->
+                            <div class="d-grid">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary btn-lg"
+                                >
+                                    Login
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <!-- Registration Link -->
+                        <div class="text-center mt-4">
+
+                            <p class="mb-0">
+
+                                Don't have an account?
+
+                                <a
+                                    href="#"
+                                    class="text-primary fw-semibold text-decoration-none"
+                                    onclick="showRegister(); return false;"
+                                >
+                                    Create Account
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                        <!-- Login Message -->
+                        <p
+                            id="loginMessage"
+                            class="text-center mt-3 mb-0"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-    </section>
+    </div>
+</center>
+
+</section>
+
 
 
     <!-- Registration Section -->
-    <section id="register" class="form-section" style="display:none;">
 
-        <div class="form-container">
+<!-- Registration Section -->
+<section id="register" class="py-5 bg-light" style="display:none;">
 
-            <h2>User Registration</h2>
+    <div class="container">
 
-            <form id="registerForm">
+        <div class="row justify-content-center">
 
-                <input
-                    type="text"
-                    id="registerName"
-                    placeholder="Enter Full Name"
-                    required
-                >
+            <div class="col-md-7 col-lg-5">
 
-                <input
-                    type="email"
-                    id="registerEmail"
-                    placeholder="Enter Email"
-                    required
-                >
+                <div class="card shadow border-0 rounded-4">
 
-                <input
-                    type="password"
-                    id="registerPassword"
-                    placeholder="Enter Password (minimum 8 characters)"
-                    minlength="8"
-                    required
-                >
+                    <div class="card-body p-4 p-md-5">
 
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="Confirm Password"
-                    minlength="8"
-                    required
-                >
+                        <!-- Heading -->
+                        <div class="text-center mb-4">
 
-                <button type="submit">Register</button>
+                            <h2 class="fw-bold text-primary">
+                                Create Your Account
+                            </h2>
 
-            </form>
+                            <p class="text-muted">
+                                Register to participate in internal polls
+                            </p>
 
-            <p>
-                Already have an account?
-                <a href="#" onclick="showLogin()">Login</a>
-            </p>
+                        </div>
 
-            <p id="registerMessage"></p>
+                        <!-- Registration Form -->
+                        <form id="registerForm">
+
+                            <!-- Full Name -->
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control form-control-lg"
+                                    id="registerName"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control form-control-lg"
+                                    id="registerEmail"
+                                    placeholder="Enter your email"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    class="form-control form-control-lg"
+                                    id="registerPassword"
+                                    placeholder="Create a password"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <small class="text-muted">
+                                    Minimum 8 characters
+                                </small>
+
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Confirm Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    class="form-control form-control-lg"
+                                    id="confirmPassword"
+                                    placeholder="Re-enter your password"
+                                    minlength="8"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- Register Button -->
+                            <div class="d-grid">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary btn-lg"
+                                >
+                                    Create Account
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <!-- Login Link -->
+                        <div class="text-center mt-4">
+
+                            <p class="mb-0">
+                                Already have an account?
+
+                                <a
+                                    href="#"
+                                    class="text-primary fw-semibold text-decoration-none"
+                                    onclick="showLogin(); return false;"
+                                >
+                                    Login Here
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                        <!-- Registration Message -->
+                        <p
+                            id="registerMessage"
+                            class="text-center mt-3 mb-0"
+                        ></p>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 
-    </section>
+    </div>
 
+</section>
 
     <!-- Footer -->
     <footer>

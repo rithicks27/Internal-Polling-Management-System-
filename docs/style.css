@@ -7,19 +7,19 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
+    background-color: #7aaaf3;
     color: #333;
 }
 
 header {
-    background-color: #1e3a8a;
+    background-color: #6d50f0;
     color: white;
     padding: 20px;
     text-align: center;
 }
 
 button {
-    background-color: #2563eb;
+    background-color: #09051b;
     color: white;
     padding: 10px 20px;
     border: none;

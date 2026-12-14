@@ -1,7 +1,9 @@
 
 const API_URL = "http://localhost:5000/api/auth";
 
-// Show login form
+// ======================================
+// SHOW LOGIN FORM
+// ======================================
 function showLogin() {
     document.getElementById("home").style.display = "none";
     document.getElementById("about").style.display = "none";
@@ -9,7 +11,9 @@ function showLogin() {
     document.getElementById("login").style.display = "block";
 }
 
-// Show registration form
+// ======================================
+// SHOW REGISTRATION FORM
+// ======================================
 function showRegister() {
     document.getElementById("home").style.display = "none";
     document.getElementById("about").style.display = "none";
@@ -17,14 +21,15 @@ function showRegister() {
     document.getElementById("register").style.display = "block";
 }
 
-
+// ======================================
 // USER REGISTRATION
+// ======================================
 document.getElementById("registerForm").addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
-    const name = document.getElementById("registerName").value;
-    const email = document.getElementById("registerEmail").value;
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
     const password = document.getElementById("registerPassword").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
@@ -56,22 +61,28 @@ document.getElementById("registerForm").addEventListener("submit", async functio
 
         if (response.ok) {
             document.getElementById("registerForm").reset();
-            setTimeout(showLogin, 1200);
+
+            setTimeout(function() {
+                showLogin();
+            }, 1200);
         }
 
     } catch (error) {
+        console.error("Registration Error:", error);
+
         message.textContent = "Unable to connect to server";
         message.style.color = "red";
     }
 });
 
-
+// ======================================
 // USER LOGIN
+// ======================================
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
-    const email = document.getElementById("loginEmail").value;
+    const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
 
     const message = document.getElementById("loginMessage");
@@ -91,24 +102,32 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         const data = await response.json();
 
         if (!response.ok) {
-            message.textContent = data.message;
+            message.textContent = data.message || "Login failed";
             message.style.color = "red";
             return;
         }
 
+        // Store JWT token and user details
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
         message.textContent = "Login successful!";
         message.style.color = "green";
 
+        // Redirect according to user role
         if (data.user.role === "ADMIN") {
-            window.location.href = "admin-dashboard.html";
+
+            window.location.href = "docs/admin-dashboard.html";
+
         } else {
-            window.location.href = "user-dashboard.html";
+
+            window.location.href = "docs/user-dashboard.html";
+
         }
 
     } catch (error) {
+        console.error("Login Error:", error);
+
         message.textContent = "Unable to connect to server";
         message.style.color = "red";
     }
