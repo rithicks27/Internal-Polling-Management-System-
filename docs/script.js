@@ -1,170 +1,154 @@
-
 const API_URL = "http://localhost:5000/api/auth";
 
-// Show login form
-function showLogin() {
-    document.getElementById("home").style.display = "none";
-    document.getElementById("about").style.display = "none";
-    document.getElementById("register").style.display = "none";
-    document.getElementById("login").style.display = "block";
+let selectedRole = null;
+
+function hideAllSections() {
+    ["home", "about", "roleSelection", "login", "register"].forEach(id => {
+        const section = document.getElementById(id);
+        if (section) section.style.display = "none";
+    });
 }
 
-// Show registration form
-function showRegister() {
-    document.getElementById("home").style.display = "none";
-    document.getElementById("about").style.display = "none";
-    document.getElementById("login").style.display = "none";
-    document.getElementById("register").style.display = "block";
+function showHome() {
+    hideAllSections();
+    const section = document.getElementById("home");
+    if (section) section.style.display = "block";
 }
 
+function showAbout() {
+    hideAllSections();
+    const section = document.getElementById("about");
+    if (section) section.style.display = "block";
+}
 
-// USER REGISTRATION
-document.getElementById("registerForm").addEventListener("submit", async function(e) {
+function showRoleSelection() {
+    hideAllSections();
+    const section = document.getElementById("roleSelection");
+    if (section) section.style.display = "block";
+}
 
-    e.preventDefault();
+function selectLoginRole(role) {
+    if (!["ADMIN", "USER"].includes(role)) return;
 
-    const name = document.getElementById("registerName").value;
-    const email = document.getElementById("registerEmail").value;
-    const password = document.getElementById("registerPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
+    selectedRole = role;
+    hideAllSections();
 
-    const message = document.getElementById("registerMessage");
+    const loginSection = document.getElementById("login");
+    if (loginSection) loginSection.style.display = "block";
 
-    if (password !== confirmPassword) {
-        message.textContent = "Passwords do not match!";
-        message.style.color = "red";
-        return;
-    }
-
-    try {
-        const response = await fetch(`${API_URL}/register`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name,
-                email,
-                password
-            })
-        });
-
-        const data = await response.json();
-
-        message.textContent = data.message;
-        message.style.color = response.ok ? "green" : "red";
-
-        if (response.ok) {
-            document.getElementById("registerForm").reset();
-            setTimeout(showLogin, 1200);
-        }
-
-    } catch (error) {
-        message.textContent = "Unable to connect to server";
-        message.style.color = "red";
-    }
-});
-
-
-// USER LOGIN
-document.getElementById("loginForm").addEventListener("submit", async function(e) {
-
-    e.preventDefault();
-
-    const email = document.getElementById("loginEmail").value;
-    const password = document.getElementById("loginPassword").value;
+    const title = document.getElementById("loginTitle");
+    if (title) title.textContent = role === "ADMIN" ? "Admin Login" : "Student Login";
 
     const message = document.getElementById("loginMessage");
+    if (message) message.textContent = "";
 
-    try {
-        const response = await fetch(`${API_URL}/login`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                email,
-                password
-            })
-        });
+    const form = document.getElementById("loginForm");
+    if (form) form.reset();
+}
 
-        const data = await response.json();
+function backToRoleSelection() {
+    selectedRole = null;
+    showRoleSelection();
+}
 
-        if (!response.ok) {
-            message.textContent = data.message;
+function showLogin() {
+    // Default login entry point: ask the user to choose a role first.
+    showRoleSelection();
+}
+
+function showRegister() {
+    hideAllSections();
+    const section = document.getElementById("register");
+    if (section) section.style.display = "block";
+}
+
+const registerForm = document.getElementById("registerForm");
+if (registerForm) {
+    registerForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("registerName").value.trim();
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const message = document.getElementById("registerMessage");
+
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match!";
             message.style.color = "red";
             return;
         }
 
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
+        try {
+            const response = await fetch(`${API_URL}/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, password })
+            });
 
-        message.textContent = "Login successful!";
-        message.style.color = "green";
+            const data = await response.json();
+            message.textContent = data.message || "Registration request completed.";
+            message.style.color = response.ok ? "green" : "red";
 
-        if (data.user.role === "ADMIN") {
-            window.location.href = "admin-dashboard.html";
-        } else {
-            window.location.href = "user-dashboard.html";
+            if (response.ok) {
+                registerForm.reset();
+                setTimeout(showRoleSelection, 1200);
+            }
+        } catch (error) {
+            message.textContent = "Unable to connect to server.";
+            message.style.color = "red";
         }
+    });
+}
 
-    } catch (error) {
-        message.textContent = "Unable to connect to server";
-        message.style.color = "red";
-    }
-}); 
-// 5. GET ALL POLLS
-async function getAllPolls() {
+const loginForm = document.getElementById("loginForm");
+if (loginForm) {
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    try {
-        const response = await fetch(POLL_API_URL);
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const message = document.getElementById("loginMessage");
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            console.log("Error:", data.message);
+        if (!selectedRole) {
+            message.textContent = "Please select Admin Login or Student Login first.";
+            message.style.color = "red";
             return;
         }
 
-        console.log("All Polls:", data);
+        try {
+            const response = await fetch(`${API_URL}/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
 
-    } catch (error) {
-        console.log("Error fetching polls:", error);
-    }
-}
+            const data = await response.json();
 
+            if (!response.ok) {
+                message.textContent = data.message || "Login failed.";
+                message.style.color = "red";
+                return;
+            }
 
-// 6. SUBMIT VOTE
-async function submitVote(pollId, optionId) {
+            if (!data.user || data.user.role !== selectedRole) {
+                message.textContent = `This account is not registered for ${selectedRole === "ADMIN" ? "Admin" : "Student"} login.`;
+                message.style.color = "red";
+                return;
+            }
 
-    try {
-        const token = localStorage.getItem("token");
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
 
-        const response = await fetch(VOTE_API_URL, {
-            method: "POST",
+            message.textContent = "Login successful!";
+            message.style.color = "green";
 
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
-
-            body: JSON.stringify({
-                pollId,
-                optionId
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            console.log("Vote failed:", data.message);
-            return;
+            window.location.href = data.user.role === "ADMIN"
+                ? "docs/admin-dashboard.html"
+                : "docs/user-dashboard.html";
+        } catch (error) {
+            message.textContent = "Unable to connect to server.";
+            message.style.color = "red";
         }
-
-        console.log("Vote submitted:", data.message);
-
-    } catch (error) {
-        console.log("Error submitting vote:", error);
-    }
+    });
 }
-

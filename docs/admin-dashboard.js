@@ -1,12 +1,12 @@
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "http://localhost:5000/api"; // Change to your Render backend URL when deploying.
 
 const token = localStorage.getItem("token");
 const user = JSON.parse(localStorage.getItem("user") || "null");
 
 // Check whether the user is logged in as ADMIN
 if (!token || !user) {
-    window.location.href = "index.html";
+    window.location.href = "../index.html";
 } else if (user.role !== "ADMIN") {
     window.location.href = "user-dashboard.html";
 }
@@ -24,7 +24,7 @@ function logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    window.location.href = "index.html";
+    window.location.href = "../index.html";
 }
 
 
